@@ -1444,7 +1444,104 @@
     .gallery-frame:hover img { transform: scale(1.025); }
     .gallery-cap { font-size: 0.88rem; color: var(--muted); }
 
-    .case-next-bar { padding-top: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    /* ---- CASE PAGER: prev / next project cards ---- */
+    .case-pager { padding-top: 40px; border-top: 1px solid var(--line-strong); }
+    .pager-kicker-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--subtle);
+    }
+    .pager-kicker-row::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .pager-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; }
+    .pager-card {
+      position: relative; overflow: hidden; isolation: isolate;
+      display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; column-gap: 20px;
+      min-height: 210px; padding: 22px 24px 24px; text-align: left; cursor: pointer;
+      border: 1px solid var(--line-strong); border-radius: 22px;
+      background: var(--surface); color: var(--ink);
+      transition: transform 0.45s var(--spring), background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.45s ease;
+    }
+    .pager-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px -18px rgba(17,17,16,0.35); }
+    .pager-next { background: var(--stage-dark); color: #FFFFFF; border-color: var(--stage-dark); }
+    .pager-card:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .pager-next:hover { background: var(--accent); border-color: var(--accent); }
+    /* blueprint corner ticks */
+    .pager-card::before, .pager-card::after {
+      content: ""; position: absolute; width: 14px; height: 14px; opacity: 0.35; pointer-events: none; z-index: 2;
+      border: 0 solid currentColor; transition: opacity 0.3s ease, transform 0.45s var(--spring);
+    }
+    .pager-card::before { top: 12px; right: 12px; border-top-width: 1px; border-right-width: 1px; }
+    .pager-card::after  { bottom: 12px; left: 12px; border-bottom-width: 1px; border-left-width: 1px; }
+    .pager-card:hover::before { opacity: 0.9; transform: translate(3px, -3px); }
+    .pager-card:hover::after  { opacity: 0.9; transform: translate(-3px, 3px); }
+
+    .pager-kicker {
+      grid-column: 1; display: inline-flex; align-items: center; gap: 9px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7;
+    }
+    .pager-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(229,57,26,0.55); }
+    .pager-next .pager-dot { animation: pagerPulse 1.8s ease-out infinite; }
+    .pager-next:hover .pager-dot { background: #FFFFFF; }
+    @keyframes pagerPulse { 0% { box-shadow: 0 0 0 0 rgba(229,57,26,0.6); } 100% { box-shadow: 0 0 0 10px rgba(229,57,26,0); } }
+
+    .pager-num {
+      grid-column: 1; grid-row: 2; align-self: center; margin: 6px 0 2px;
+      font-size: clamp(3.6rem, 7vw, 5.6rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.05em;
+      color: transparent; -webkit-text-stroke: 1.5px var(--ink); opacity: 0.9;
+      transition: color 0.35s ease, transform 0.5s var(--spring);
+    }
+    .pager-next .pager-num { -webkit-text-stroke-color: rgba(255,255,255,0.85); }
+    .pager-prev:hover .pager-num { -webkit-text-stroke-color: #FFFFFF; }
+    .pager-next:hover .pager-num { color: #FFFFFF; transform: translateX(6px); }
+    .pager-prev:hover .pager-num { color: #FFFFFF; transform: translateX(-6px); }
+
+    .pager-title { grid-column: 1; grid-row: 3; font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; max-width: 26ch; }
+    .pager-tag { display: block; margin-top: 4px; font-size: 0.78rem; font-weight: 500; opacity: 0.55; }
+
+    .pager-thumb {
+      grid-column: 2; grid-row: 1 / 4; position: relative; align-self: stretch; width: clamp(96px, 14vw, 190px);
+      margin: -22px -24px -24px 0; overflow: hidden; z-index: -1;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%); mask-image: linear-gradient(to right, transparent 0, #000 45%);
+      opacity: 0.55; transform: translateX(28px) scale(1.04); filter: grayscale(1) contrast(1.05);
+      transition: opacity 0.5s ease, transform 0.6s var(--smooth), filter 0.5s ease;
+    }
+    .pager-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pager-card:hover .pager-thumb { opacity: 1; transform: translateX(0) scale(1); filter: none; }
+    .pager-prev .pager-thumb { display: none; }
+
+    .pager-arrow {
+      position: absolute; right: 22px; bottom: 22px; z-index: 3;
+      width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent); color: #FFFFFF; font-size: 1.15rem; line-height: 1;
+      transition: transform 0.5s var(--spring), background 0.3s ease, color 0.3s ease;
+    }
+    .pager-next:hover .pager-arrow { background: #FFFFFF; color: var(--accent); transform: translateX(6px) rotate(-45deg); }
+    .pager-prev .pager-arrow { left: auto; background: transparent; color: currentColor; border: 1px solid var(--line-strong); }
+    .pager-prev:hover .pager-arrow { background: #FFFFFF; color: var(--ink); border-color: #FFFFFF; transform: translateX(-6px); }
+    .pager-prev .pager-title { padding-right: 56px; }
+
+    .pager-home {
+      display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; margin-top: 16px; padding: 16px 0 0;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .pager-home .ph-cross { position: relative; width: 14px; height: 14px; display: inline-block; }
+    .pager-home .ph-cross::before, .pager-home .ph-cross::after { content: ""; position: absolute; background: currentColor; }
+    .pager-home .ph-cross::before { top: 6.5px; left: 0; right: 0; height: 1px; }
+    .pager-home .ph-cross::after  { left: 6.5px; top: 0; bottom: 0; width: 1px; }
+    .pager-home .ph-line { flex: 0 1 90px; height: 1px; background: var(--line-strong); transition: flex-basis 0.45s var(--smooth), background 0.3s ease; }
+    .pager-home:hover { color: var(--accent); }
+    .pager-home:hover .ph-line { flex-basis: 150px; background: var(--accent); }
+    .pager-home:hover .ph-cross { transform: rotate(90deg); transition: transform 0.5s var(--spring); }
+
+    @media (max-width: 760px) {
+      .pager-grid { grid-template-columns: 1fr; }
+      .pager-card { min-height: 180px; }
+      .pager-thumb { width: 120px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pager-card, .pager-thumb, .pager-num, .pager-arrow { transition: none; }
+      .pager-next .pager-dot { animation: none; }
+    }
 
     /* =========================================================================
        POLAROID DESK (INTERACTIVE DRAGGABLE & FLIPPABLE 3D POLAROIDS)
@@ -2220,10 +2317,18 @@
 
         <div id="caseContent"></div>
 
-        <div class="case-next-bar">
-          <button class="back-pill js-peel-back" type="button" data-i18n="backHome">← กลับหน้าแรก</button>
-          <button id="nextProjectBtn" class="btn btn-primary js-magnetic" type="button"></button>
-        </div>
+        <nav class="case-pager" aria-label="Project navigation">
+          <div class="pager-kicker-row" data-i18n="pagerKicker">ไปต่อ</div>
+          <div class="pager-grid">
+            <button id="prevProjectBtn" class="pager-card pager-prev" type="button"></button>
+            <button id="nextProjectBtn" class="pager-card pager-next" type="button"></button>
+          </div>
+          <button class="pager-home js-peel-back" type="button">
+            <span class="ph-line"></span><span class="ph-cross"></span>
+            <span data-i18n="backHomeShort">กลับหน้าแรก</span>
+            <span class="ph-cross"></span><span class="ph-line"></span>
+          </button>
+        </nav>
       </div>
     </main>
 
@@ -2382,6 +2487,10 @@
         builtTitle: 'สิ่งที่พัฒนา',
         outcomeTitle: 'ผลลัพธ์',
         nextPrefix: 'โปรเจกต์ถัดไป ',
+        nextLabel: 'ถัดไป',
+        prevLabel: 'ก่อนหน้า',
+        pagerKicker: 'ไปต่อ',
+        backHomeShort: 'กลับหน้าแรก',
         copiedToast: 'คัดลอกอีเมล peeraphat.lampoothong@gmail.com แล้ว',
         lockedToast: 'แสตมป์นี้ยังรอเป้าหมายถัดไป',
         equippedToast: 'อัปเดตแสตมป์หน้าแรกแล้ว'
@@ -2443,6 +2552,10 @@
         builtTitle: 'What I Built',
         outcomeTitle: 'Outcome',
         nextPrefix: 'Next ',
+        nextLabel: 'Next',
+        prevLabel: 'Previous',
+        pagerKicker: 'Keep exploring',
+        backHomeShort: 'Back to home',
         copiedToast: 'Copied peeraphat.lampoothong@gmail.com',
         lockedToast: 'Reserved for the next milestone',
         equippedToast: 'Updated featured stamp'
@@ -3493,15 +3606,28 @@
       document.getElementById('caseCounter').textContent = `${p.num} / 0${projects.length}`;
 
       const nextIdx = (idx + 1) % projects.length;
-      const nextBtn = document.getElementById('nextProjectBtn');
-      nextBtn.textContent = d.nextPrefix + projects[nextIdx].title[currentLang];
-      nextBtn.onclick = () => {
+      const prevIdx = (idx - 1 + projects.length) % projects.length;
+      const goTo = (target) => () => {
         triggerPageCurl(() => {
-          currentProjectIndex = nextIdx;
-          renderCaseStudy(nextIdx);
+          currentProjectIndex = target;
+          renderCaseStudy(target);
           window.scrollTo({ top: 0, behavior: 'instant' });
         });
       };
+      const fillPager = (btn, target, kind) => {
+        const t = projects[target];
+        const label = kind === 'next' ? d.nextLabel : d.prevLabel;
+        btn.setAttribute('aria-label', `${label}: ${t.title[currentLang]}`);
+        btn.innerHTML = `
+          <span class="pager-kicker"><i class="pager-dot"></i>${kind === 'prev' ? '← ' : ''}${label}${kind === 'next' ? ' →' : ''}</span>
+          <span class="pager-num">${t.num}</span>
+          <span class="pager-title">${t.title[currentLang]}<span class="pager-tag">${t.tag[currentLang]}</span></span>
+          <span class="pager-thumb" aria-hidden="true"><img src="${t.thumb}" alt="" loading="lazy" /></span>
+          <span class="pager-arrow" aria-hidden="true">${kind === 'next' ? '→' : '←'}</span>`;
+        btn.onclick = goTo(target);
+      };
+      fillPager(document.getElementById('nextProjectBtn'), nextIdx, 'next');
+      fillPager(document.getElementById('prevProjectBtn'), prevIdx, 'prev');
 
       const linksHtml = p.links.length
         ? `<div class="case-links">${p.links.map(l => `<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')}</div>`
