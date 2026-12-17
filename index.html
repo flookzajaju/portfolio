@@ -336,7 +336,7 @@
 
     .welcome-grid {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
       gap: clamp(28px, 4.5vw, 60px);
       align-items: center;
     }
@@ -368,7 +368,7 @@
 
     .welcome-name {
       margin: 0 0 18px;
-      font-size: clamp(1.75rem, 3.25vw, 3.1rem);
+      font-size: clamp(1.5rem, 2.85vw, 2.85rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.12;
@@ -644,9 +644,10 @@
     }
 
 
-    /* Cute Studio Stationery Card for Intro Text */
+    /* Studio Stationery Card for Intro Text */
     .welcome-intro-card {
       position: relative;
+      min-width: 0;
       background: #FDFCF9;
       border: 1.5px solid var(--line-strong);
       border-radius: 26px;
@@ -2247,8 +2248,8 @@
         ctaWorks: 'ดูผลงานของผม ↓',
         ctaAbout: 'ประวัติและทักษะ',
         scrollCue: 'เลื่อนลงเพื่อชมผลงาน ↓',
-        worksEyebrow: 'SELECTED WORKS · 2026',
-        worksTitle: 'ผลงานที่คัดสรร',
+        worksEyebrow: 'PROJECTS · 2026',
+        worksTitle: 'โปรเจกต์ที่ทำ',
         heroDisplay: 'พีรพัฒน์ แหลมภูทอง',
         heroStatement: 'นักศึกษาวิทยาการคอมพิวเตอร์ ม.หอการค้าไทย ที่สร้างทั้งระบบหลังบ้าน เว็บโปรดักชัน และฮาร์ดแวร์ใช้งานจริง',
         modeShowcase: 'โชว์เคส',
@@ -2259,7 +2260,7 @@
         expCopy: 'Lead Backend แพลตฟอร์ม B2B บน PostgreSQL และ Docker, สร้างเว็บข่าว Iconnex Thailand เองทั้งหมดพร้อม SEO AEO GEO และระบบลงทะเบียนหน้างาน FD EXPO 2026',
         openAboutBtn: 'ดูประวัติและทักษะ',
         stampKicker: 'โต๊ะโพลารอยด์',
-        stampHeading: 'โมเมนต์นอกโค้ด 6 ใบ',
+        stampHeading: 'รูปเบื้องหลัง 6 ใบ',
         stampCopy: 'ลากรูปย้ายที่ได้อิสระและคลิกพลิกด้านหลังเพื่ออ่านโน้ตเบื้องหลัง ทั้งตอนดีบักดึกๆ วันแรกที่หัด Git และหน้างานจริง',
         openStampsBtn: 'เปิดโต๊ะโพลารอยด์',
         backHome: '← กลับหน้าแรก',
@@ -2301,17 +2302,17 @@
         navAbout: 'About',
         welcomeStatus: 'OPEN FOR WEB DEVELOPER / FULL-STACK ROLES · BANGKOK',
         welcomeGreeting: "Hi, I'm Ren",
-        welcomeBio: '<strong>Computer Science student at UTCC</strong> who builds real production systems end-to-end, from <strong>Lead Backend & Data</strong> on PostgreSQL + Docker and solo-built <strong>SEO AEO GEO</strong> media platforms to <strong>ESP32 IoT</strong> hardware.',
+        welcomeBio: '<strong>Computer Science student at UTCC</strong> building full-stack web apps, <strong>PostgreSQL + Docker</strong> backends, <strong>SEO/AEO/GEO</strong> sites, and <strong>ESP32 IoT</strong> hardware.',
         stat1: 'Production Projects',
         stat2: 'Passing DB Tests',
         stat3: 'Live Media Articles',
-        ctaWorks: 'Explore My Work ↓',
+        ctaWorks: 'View Projects ↓',
         ctaAbout: 'About & Skills',
         scrollCue: 'Scroll to explore works ↓',
-        worksEyebrow: 'SELECTED WORKS · 2026',
-        worksTitle: 'Selected Works',
+        worksEyebrow: 'PROJECTS · 2026',
+        worksTitle: 'Projects',
         heroDisplay: 'PEERAPHAT LAMPOOTHONG',
-        heroStatement: 'Computer Science student at UTCC building production web apps, backend APIs, and connected hardware.',
+        heroStatement: 'Computer Science student at UTCC building web apps, backend APIs, and IoT hardware.',
         modeShowcase: 'Showcase',
         modeIndex: 'Index',
         openCaseBtn: 'View Project',
@@ -2334,13 +2335,13 @@
         stampsSub: 'Drag any photo across the desk to rearrange, or click to flip and read the note on the back.',
         btsKicker: 'On-Site Field Note',
         btsTitle: 'On-Site at FD EXPO 2026',
-        btsDesc: 'Alongside engineering the live registration and spin-wheel platform, I supported on-site booth operations, filmed exhibitor interviews, and edited highlight clips across four days.',
+        btsDesc: 'Besides building the registration and spin-wheel app, I helped run the booth, film exhibitor interviews, and edit highlight clips over four days.',
         footerTitle: "Let's Work Together",
         footerSub: 'Open to Software Developer and Full-Stack Web Developer roles in Bangkok.',
         copyEmailBtn: 'Copy Email',
         profileName: 'Peeraphat Lampoothong (Ren)',
         profileRole: 'Full-Stack Web Developer',
-        profileBio: 'Computer Science student at UTCC focused on building practical full-stack systems with Java Spring Boot, Next.js, PostgreSQL, Docker, and IoT.',
+        profileBio: 'Computer Science student at UTCC building full-stack systems with Java Spring Boot, Next.js, PostgreSQL, Docker, and IoT.',
         eduLabel: 'Education',
         eduVal: 'Computer Science, UTCC (Dec 2026)',
         internLabel: 'Internship',
@@ -2399,7 +2400,7 @@
             'พัฒนา Web App ครบทั้งหน้า Login/Register, หน้า User อัปเดตทุก 5 วินาที และหน้า Admin ที่มีกราฟประวัติการสั่น 2 โหมด (กราฟสมูท Modern Waveform จาก Raw ax สำหรับวิเคราะห์มอเตอร์ และกราฟดั้งเดิม Classic Amplitude)'
           ],
           en: [
-            'Engineered ESP32 + MPU6050 firmware with automatic X/Y/Z zeroing calibration, 20-point 20Hz sampling buffer computing Avg Amplitude, Max, RMS, raw ax, and lid open/close status streamed as JSON over HTTP POST.',
+            'Built ESP32 + MPU6050 firmware with automatic X/Y/Z zeroing calibration, 20-point 20Hz sampling buffer computing Avg Amplitude, Max, RMS, raw ax, and lid open/close status streamed as JSON over HTTP POST.',
             'Built a Java Spring Boot backend with a threshold-based State Machine handling IDLE, RUNNING, PAUSED (draining/soaking), DONE, and ERROR (>60 min), calculating Active Duration accurately.',
             'Integrated LINE Bot / LINE Notify for UID-bound queue alerts with duplicate-send prevention, notifying users right when a cycle finishes and alerting admins on ERROR.',
             'Designed a 3-collection MongoDB schema: Machine (live state + lastUpdated heartbeat + persisted pause time), WashCycle (RMS/Max/Avg stats + historical vibration arrays), and User (BCrypt password hashing + ADMIN/USER RBAC).',
@@ -2447,7 +2448,7 @@
           en: [
             'Built a Cloudflare Workers web app integrated with LINE LIFF (OpenID Connect) and LINE OA Rich Menu, verifying every data request via LINE ID Token on the Google Apps Script backend.',
             'Implemented duplicate-prevention registration (1 LINE account and 1 phone per entry) generating offline-readable vCard QR digital business cards so staff can scan and save contacts directly.',
-            'Engineered a 1-spin-per-user prize wheel with pre-spin onsite/remote mode switching, weighted daily stock control for physical prizes, instant in-app AI Prompt delivery, and 2-step booth handover confirmation logged to Redemptions.',
+            'Built a 1-spin-per-user prize wheel with pre-spin onsite/remote mode switching, weighted daily stock control for physical prizes, instant in-app AI Prompt delivery, and 2-step booth handover confirmation logged to Redemptions.',
             'Structured multi-tab Google Sheets storage (Registrations, Spins, PrizeCatalog, Redemptions, Operations, Counters) with full PDPA Privacy Notice and supported live operations across all 4 expo days.'
           ]
         },
@@ -2466,7 +2467,7 @@
         title: { th: 'SPACE CONNEX แพลตฟอร์ม B2B', en: 'SPACE CONNEX B2B Backbone' },
         short: {
           th: 'ออกแบบและพัฒนา Backend API ครบ 9 ขั้นธุรกิจ บน Next.js + Drizzle ORM + PostgreSQL 17 พร้อม RBAC, OAuth, CMS, Media WebP และเทสผ่าน 503/503 ข้อ',
-          en: 'Architected the 9-stage B2B commercial backend on Next.js, Drizzle ORM, and PostgreSQL 17 with RBAC, OAuth 2.0/OIDC, CMS, WebP media pipeline, and 503 passing DB tests.'
+          en: 'Built the 9-stage B2B commercial backend on Next.js, Drizzle ORM, and PostgreSQL 17 with RBAC, OAuth 2.0/OIDC, CMS, WebP media pipeline, and 503 passing DB tests.'
         },
         stack: ['Next.js', 'TypeScript', 'Drizzle ORM', 'PostgreSQL 17', 'Docker', 'OAuth 2.0', 'RBAC'],
         links: [
@@ -2494,7 +2495,7 @@
           en: [
             'Designed the REST API contract, schema, and 20+ SQL migrations on PostgreSQL 17 with Drizzle ORM across all 9 commercial stages plus CEO Dashboard.',
             'Built custom Staff Auth (scrypt, HttpOnly sessions, multi-role RBAC, CSRF checks) and Customer Auth (OAuth 2.0 + PKCE for Google, LINE, Facebook, WhatsApp OTP, and PDPA export).',
-            'Engineered a CMS API with two-person approval for legal pages, a sharp WebP media pipeline stripping EXIF/GPS, and bilingual TH/EN search.',
+            'Built a CMS API with two-person approval for legal pages, a sharp WebP media pipeline stripping EXIF/GPS, and bilingual TH/EN search.',
             'Implemented Idempotency-Key, PostgreSQL rate limiting, optimistic locking, CSP security headers, and GitHub Actions CI.'
           ]
         },
@@ -2513,7 +2514,7 @@
         title: { th: 'Iconnex Thailand เว็บข่าวธุรกิจ', en: 'Iconnex Thailand Business Media' },
         short: {
           th: 'ออกแบบและพัฒนาเว็บข่าวธุรกิจ Iconnex Thailand ด้วยตัวเองทั้งหมดทั้งหน้าบ้านและหลังบ้าน วางโครงสร้าง SEO AEO GEO ครบวงจร เชื่อมระบบ B2B เข้า Google Sheets และต่อยอดสู่ Iconnex Business AI',
-          en: 'Solo-built the entire Iconnex Thailand business news platform from frontend to backend, set up SEO AEO GEO search visibility, automated B2B lead routing, and shipped the Iconnex Business AI Playbook.'
+          en: 'Built the entire Iconnex Thailand business news site solo, set up SEO/AEO/GEO, automated B2B lead routing, and shipped the Iconnex Business AI Playbook.'
         },
         stack: ['WordPress', 'ACF', 'Rank Math', 'SEO AEO GEO', 'GA4 & GSC', 'Netlify'],
         links: [],
