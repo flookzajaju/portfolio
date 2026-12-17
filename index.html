@@ -689,7 +689,7 @@
       transform: translateX(-50%) rotate(1.5deg) scale(1.04);
     }
 
-    /* Cute Top Mini-Bar inside Card */
+    /* Top Mini-Bar inside Card */
     .intro-card-topbar {
       display: flex;
       align-items: center;
@@ -699,24 +699,23 @@
       padding-bottom: 12px;
       border-bottom: 1px solid rgba(17, 17, 16, 0.07);
     }
-    .intro-dots {
+    .intro-index-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      background: rgba(17, 17, 16, 0.05);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 6px;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
-    .intro-dots i {
-      display: block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #E2DFD7;
-      transition: transform 0.25s var(--spring), background 0.25s ease;
-    }
-    .intro-dots i:first-child { background: #E5391A; }
-    .intro-dots i:nth-child(2) { background: #F0B429; }
-    .intro-dots i:nth-child(3) { background: #38A169; }
-    .welcome-intro-card:hover .intro-dots i {
-      transform: scale(1.18);
+    .welcome-intro-card:hover .intro-index-pill {
+      border-color: var(--line-strong);
+      background: rgba(229, 57, 26, 0.08);
     }
 
     .intro-mini-tag {
@@ -727,8 +726,8 @@
       color: var(--subtle);
     }
 
-    /* Cute Floating Sparkle Badge in Top-Right Corner */
-    .intro-sparkle {
+    /* Architectural Crosshair Stamp in Top-Right Corner */
+    .intro-corner-mark {
       position: absolute;
       top: -13px;
       right: 22px;
@@ -737,7 +736,6 @@
       border-radius: 50%;
       background: var(--stage-dark);
       color: #FFFFFF;
-      font-size: 0.85rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -745,8 +743,17 @@
       transition: transform 0.4s var(--spring), background 0.25s ease;
       pointer-events: none;
     }
-    .welcome-intro-card:hover .intro-sparkle {
-      transform: rotate(180deg) scale(1.12);
+    .intro-corner-mark::before,
+    .intro-corner-mark::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    .intro-corner-mark::before { width: 12px; height: 1.5px; }
+    .intro-corner-mark::after  { width: 1.5px; height: 12px; }
+    .welcome-intro-card:hover .intro-corner-mark {
+      transform: rotate(90deg) scale(1.1);
       background: var(--accent);
     }
 
@@ -1920,9 +1927,9 @@
           <div class="welcome-grid">
             <div class="welcome-intro-card">
               <span class="intro-tape" aria-hidden="true"></span>
-              <span class="intro-sparkle" aria-hidden="true">✦</span>
+              <span class="intro-corner-mark" aria-hidden="true"></span>
               <div class="intro-card-topbar">
-                <span class="intro-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="intro-index-pill">NO. 00</span>
                 <span class="intro-mini-tag">REN · INTRO CARD</span>
               </div>
               <div class="welcome-status">
@@ -2134,7 +2141,7 @@
       <div class="container">
         <div class="footer-top">
           <div>
-            <h2 class="footer-title" data-i18n="footerTitle">ร่วมงานกันได้ครับ</h2>
+            <h2 class="footer-title" data-i18n="footerTitle">พร้อมร่วมทีมและลงมือทำ</h2>
             <p class="footer-sub" data-i18n="footerSub"></p>
           </div>
           <div class="footer-actions">
@@ -2233,7 +2240,7 @@
         navAbout: 'เกี่ยวกับผม',
         welcomeStatus: 'พร้อมรับงาน WEB DEVELOPER/ FULL-STACK · BANGKOK',
         welcomeGreeting: 'สวัสดีครับ ผมเรน',
-        welcomeBio: '<strong>นักศึกษาของมหาลัยหอการค้าไทย สาขา วิทยาการคอมพิวเตอร์</strong> ที่อินกับการสร้างระบบใช้งานจริงตั้งแต่ต้นจนจบ ทั้ง <strong>Lead Backend & Data</strong> บน PostgreSQL + Docker, สร้างเว็บข่าว <strong>SEO AEO GEO</strong> ด้วยตัวเองทั้งหมด ไปจนถึงบัดกรีเซ็นเซอร์ <strong>ESP32 IoT</strong>',
+        welcomeBio: '<strong>นักศึกษาวิทยาการคอมพิวเตอร์ ม.หอการค้าไทย</strong> ที่ชอบสร้างระบบใช้งานจริงตั้งแต่ต้นจนจบ ทั้ง <strong>Lead Backend & Data</strong> บน PostgreSQL + Docker, สร้างเว็บข่าว <strong>SEO AEO GEO</strong> ด้วยตัวเองทั้งหมด ไปจนถึงบัดกรีเซ็นเซอร์ <strong>ESP32 IoT</strong>',
         stat1: 'โปรเจกต์ใช้งานจริง',
         stat2: 'DB Tests ผ่านครบ',
         stat3: 'บทความเว็บข่าวที่สร้างเอง',
@@ -2243,7 +2250,7 @@
         worksEyebrow: 'SELECTED WORKS · 2026',
         worksTitle: 'ผลงานที่คัดสรร',
         heroDisplay: 'พีรพัฒน์ แหลมภูทอง',
-        heroStatement: 'นักศึกษาของมหาลัยหอการค้าไทย สาขา วิทยาการคอมพิวเตอร์ ที่สร้างทั้งระบบหลังบ้าน เว็บโปรดักชัน และฮาร์ดแวร์ใช้งานจริง',
+        heroStatement: 'นักศึกษาวิทยาการคอมพิวเตอร์ ม.หอการค้าไทย ที่สร้างทั้งระบบหลังบ้าน เว็บโปรดักชัน และฮาร์ดแวร์ใช้งานจริง',
         modeShowcase: 'โชว์เคส',
         modeIndex: 'รายการ',
         openCaseBtn: 'ดูรายละเอียด',
@@ -2267,12 +2274,12 @@
         btsKicker: 'เบื้องหลังหน้างาน',
         btsTitle: 'มากกว่าการเขียนโค้ดที่งาน FD EXPO 2026',
         btsDesc: 'นอกจากการพัฒนาระบบลงทะเบียนและวงล้อสุ่มรางวัล ผมยังได้ร่วมดูแลระบบหน้างาน ต้อนรับผู้เยี่ยมชม ถ่ายทำคลิปสัมภาษณ์บูธ และตัดต่อคอนเทนต์ตลอด 4 วันเต็ม',
-        footerTitle: 'ร่วมงานกันได้ครับ',
+        footerTitle: 'พร้อมร่วมทีมและลงมือทำ',
         footerSub: 'เปิดรับโอกาสในตำแหน่ง Software Developer หรือ Full-Stack Developer พร้อมเรียนรู้และลงมือทำจริง',
         copyEmailBtn: 'คัดลอกอีเมล',
         profileName: 'พีรพัฒน์ แหลมภูทอง (เรน)',
         profileRole: 'Full-Stack Web Developer',
-        profileBio: 'นักศึกษาของมหาลัยหอการค้าไทย สาขา วิทยาการคอมพิวเตอร์ ชื่นชอบการพัฒนาระบบที่แก้ปัญหาได้จริง ตั้งแต่ Java Spring Boot, Next.js, PostgreSQL, Docker ไปจนถึงเว็บโปรดักชันและระบบ IoT',
+        profileBio: 'นักศึกษาวิทยาการคอมพิวเตอร์ ม.หอการค้าไทย ชื่นชอบการพัฒนาระบบที่แก้ปัญหาได้จริง ตั้งแต่ Java Spring Boot, Next.js, PostgreSQL, Docker ไปจนถึงเว็บโปรดักชันและระบบ IoT',
         eduLabel: 'การศึกษา',
         eduVal: 'วิทยาการคอมพิวเตอร์ ม.หอการค้าไทย (จบ ธ.ค. 2569)',
         internLabel: 'ฝึกงาน',
@@ -2294,7 +2301,7 @@
         navAbout: 'About',
         welcomeStatus: 'OPEN FOR WEB DEVELOPER / FULL-STACK ROLES · BANGKOK',
         welcomeGreeting: "Hi, I'm Ren",
-        welcomeBio: '<strong>Computer Science student at UTCC</strong> who loves shipping real production systems end-to-end — from <strong>Lead Backend & Data</strong> on PostgreSQL + Docker and solo-built <strong>SEO AEO GEO</strong> media platforms to <strong>ESP32 IoT</strong> hardware.',
+        welcomeBio: '<strong>Computer Science student at UTCC</strong> who builds real production systems end-to-end, from <strong>Lead Backend & Data</strong> on PostgreSQL + Docker and solo-built <strong>SEO AEO GEO</strong> media platforms to <strong>ESP32 IoT</strong> hardware.',
         stat1: 'Production Projects',
         stat2: 'Passing DB Tests',
         stat3: 'Live Media Articles',
@@ -2313,7 +2320,7 @@
         expCopy: 'Lead Backend for SPACE CONNEX on PostgreSQL and Docker, solo-built Iconnex Thailand news platform with full SEO AEO GEO, and live FD EXPO 2026 registration.',
         openAboutBtn: 'About and Skills',
         stampKicker: 'Polaroid Desk',
-        stampHeading: 'Six Off-Duty Moments',
+        stampHeading: '6 Polaroid Moments',
         stampCopy: 'Drag photos around the desk and click any Polaroid to flip it over and read the story on the back.',
         openStampsBtn: 'Open Polaroid Desk',
         backHome: '← Back to Work',
@@ -2326,9 +2333,9 @@
         stampsTitle: 'Polaroid Desk',
         stampsSub: 'Drag any photo across the desk to rearrange, or click to flip and read the note on the back.',
         btsKicker: 'On-Site Field Note',
-        btsTitle: 'Beyond the IDE at FD EXPO 2026',
+        btsTitle: 'On-Site at FD EXPO 2026',
         btsDesc: 'Alongside engineering the live registration and spin-wheel platform, I supported on-site booth operations, filmed exhibitor interviews, and edited highlight clips across four days.',
-        footerTitle: "Let's work together",
+        footerTitle: "Let's Work Together",
         footerSub: 'Open to Software Developer and Full-Stack Web Developer roles in Bangkok.',
         copyEmailBtn: 'Copy Email',
         profileName: 'Peeraphat Lampoothong (Ren)',
@@ -2340,7 +2347,7 @@
         internVal: 'Web Developer, Iconnex Co., Ltd.',
         roleLabel: 'Role',
         periodLabel: 'Timeline',
-        typeLabel: 'Category',
+        typeLabel: 'Category',  
         problemTitle: 'The Challenge',
         builtTitle: 'What I Built',
         outcomeTitle: 'Outcome',
@@ -2394,7 +2401,7 @@
           en: [
             'Engineered ESP32 + MPU6050 firmware with automatic X/Y/Z zeroing calibration, 20-point 20Hz sampling buffer computing Avg Amplitude, Max, RMS, raw ax, and lid open/close status streamed as JSON over HTTP POST.',
             'Built a Java Spring Boot backend with a threshold-based State Machine handling IDLE, RUNNING, PAUSED (draining/soaking), DONE, and ERROR (>60 min), calculating Active Duration accurately.',
-            'Integrated LINE Bot / LINE Notify for UID-bound queue alerts with duplicate-send prevention—notifying users immediately upon cycle completion and alerting admins on ERROR.',
+            'Integrated LINE Bot / LINE Notify for UID-bound queue alerts with duplicate-send prevention, notifying users right when a cycle finishes and alerting admins on ERROR.',
             'Designed a 3-collection MongoDB schema: Machine (live state + lastUpdated heartbeat + persisted pause time), WashCycle (RMS/Max/Avg stats + historical vibration arrays), and User (BCrypt password hashing + ADMIN/USER RBAC).',
             'Built Login/Register, a 5-second live User Dashboard, and an Admin Dashboard featuring 7-day stats and dual-mode vibration charts (Modern Waveform using raw ax and Classic Amplitude).'
           ]
@@ -2506,7 +2513,7 @@
         title: { th: 'Iconnex Thailand เว็บข่าวธุรกิจ', en: 'Iconnex Thailand Business Media' },
         short: {
           th: 'ออกแบบและพัฒนาเว็บข่าวธุรกิจ Iconnex Thailand ด้วยตัวเองทั้งหมดทั้งหน้าบ้านและหลังบ้าน วางโครงสร้าง SEO AEO GEO ครบวงจร เชื่อมระบบ B2B เข้า Google Sheets และต่อยอดสู่ Iconnex Business AI',
-          en: 'Solo-built the entire Iconnex Thailand business news platform from frontend to backend, engineered full-spectrum SEO AEO GEO search visibility, automated B2B lead routing, and shipped the Iconnex Business AI Playbook.'
+          en: 'Solo-built the entire Iconnex Thailand business news platform from frontend to backend, set up SEO AEO GEO search visibility, automated B2B lead routing, and shipped the Iconnex Business AI Playbook.'
         },
         stack: ['WordPress', 'ACF', 'Rank Math', 'SEO AEO GEO', 'GA4 & GSC', 'Netlify'],
         links: [],
@@ -2522,7 +2529,7 @@
         ],
         problem: {
           th: 'บริษัทต้องการเปิดตัวแพลตฟอร์มข่าวธุรกิจ Iconnex Thailand ให้พร้อมใช้งานระดับโปรดักชันอย่างรวดเร็ว โดยต้องรองรับการจัดการข่าวจำนวนมาก โหลดไวบนทุกอุปกรณ์ ติดอันดับทั้งบน Google Search และระบบ AI Search ยุคใหม่ (AEO/GEO) รวมถึงเก็บลีด B2B ได้อัตโนมัติ',
-          en: 'The company needed to launch a production business media platform from scratch—capable of scaling editorial publishing, loading fast across devices, ranking across both traditional search and AI answer engines (SEO/AEO/GEO), and automating B2B lead capture.'
+          en: 'The company needed to launch a production business media platform from scratch that could scale editorial publishing, load fast across devices, rank on both Google Search and AI answer engines (SEO/AEO/GEO), and automate B2B lead capture.'
         },
         built: {
           th: [
@@ -2532,15 +2539,15 @@
             'พัฒนาและเปิดใช้งานเว็บเครื่องมือ Iconnex Business AI Playbook บน Netlify รวมถึงปรับปรุงระบบหลังบ้านจัดการบทความพร้อมตัวช่วยตรวจ SEO ให้ Iconnex House'
           ],
           en: [
-            'Built Iconnex Thailand solo end-to-end across frontend and backend—designing homepage, article, Opportunity, and responsive mobile layouts while architecting Custom Content Types, Categories, and Topics with WordPress + ACF.',
-            'Engineered complete 3-layer search optimization (SEO, AEO, and GEO) using Rank Math, structured schema, XML Sitemaps, Google Search Console, GA4, legacy URL redirects, and performance tuning for both search engines and AI citation.',
+            'Built Iconnex Thailand solo end-to-end across frontend and backend, designing homepage, article, Opportunity, and responsive mobile layouts while setting up Custom Content Types, Categories, and Topics with WordPress + ACF.',
+            'Set up complete 3-layer search optimization (SEO, AEO, and GEO) using Rank Math, structured schema, XML Sitemaps, Google Search Console, GA4, legacy URL redirects, and performance tuning for both search engines and AI citation.',
             'Built an automated B2B lead pipeline syncing website form submissions directly to WordPress and Google Sheets, paired with cross-site backlink architecture.',
             'Built and deployed the Iconnex Business AI Playbook tool on Netlify and upgraded editorial SEO workflows on Iconnex House.'
           ]
         },
         outcome: {
-          th: 'ส่งมอบแพลตฟอร์มข่าวธุรกิจที่สร้างเองครบวงจร เผยแพร่ข่าวสะสมแล้วกว่า 96 บทความอย่างเป็นระบบ พร้อมโครงสร้าง SEO/AEO/GEO ที่วัดผลผ่าน GA4 และ GSC ได้จริง และเชื่อมระบบนิเวศเว็บทั้งหมดในเครือเข้าด้วยกันอย่างไร้รอยต่อ',
-          en: 'Delivered a solo-built production media platform with 96+ structured articles live, full SEO/AEO/GEO visibility tracked via GA4 & GSC, and a seamlessly connected multi-site B2B ecosystem.'
+          th: 'ส่งมอบแพลตฟอร์มข่าวธุรกิจที่สร้างเองครบวงจร เผยแพร่ข่าวสะสมแล้วกว่า 96 บทความอย่างเป็นระบบ พร้อมโครงสร้าง SEO/AEO/GEO ที่วัดผลผ่าน GA4 และ GSC ได้จริง และเชื่อมเว็บทั้งหมดในเครือเข้าด้วยกัน',
+          en: 'Delivered a solo-built production media platform with 96+ structured articles live, full SEO/AEO/GEO tracking via GA4 & GSC, and a connected multi-site B2B ecosystem.'
         }
       },
       {
@@ -2609,7 +2616,7 @@
         title: { th: 'โหมดพักจากหน้าจอโค้ด', en: 'Away From The Keyboard' },
         note: {
           th: 'เวลาไม่ได้เขียนโค้ดก็เป็นคนชิลๆ เหมือนกันครับ ชอบเสื้อบอล เติมพลังด้วยของอร่อย แล้วค่อยกลับไปลุยโปรเจกต์ต่อ',
-          en: 'When the IDE is closed—football jerseys, good vibes, and recharging before shipping the next project.'
+          en: 'When the IDE is closed: football jerseys, good food, and recharging before the next project.'
         },
         pos: { x: 37, y: 6, r: 4 }
       },
@@ -2622,7 +2629,7 @@
         title: { th: 'Commit แรกในห้องแล็บ', en: 'This Is My First Commit' },
         note: {
           th: 'ภาพความทรงจำวันแรกที่หัดพิมพ์ git init กับ "This is my first commit" ในห้องคอม จากวันนั้นจนวันนี้ที่ทำระบบ 503 DB Tests ผ่านครบ!',
-          en: 'The day I typed my very first git init and "This is my first commit" in the university lab—long before shipping 503 passing DB tests.'
+          en: 'The day I typed my very first git init and "This is my first commit" in the university lab, long before shipping 503 passing DB tests.'
         },
         pos: { x: 68, y: 10, r: -4 }
       },
@@ -2635,7 +2642,7 @@
         title: { th: 'บอร์ด ESP32 & ไฟแดงพร้อมลุย', en: 'ESP32 PCB Close-Up' },
         note: {
           th: 'ไม่ได้เขียนแค่ซอฟต์แวร์บนจอ แต่จับหัวแร้งบัดกรีและจัมป์สายไฟเองด้วย เห็นไฟ LED ติดพร้อมส่งข้อมูลขึ้น Server แล้วหายเหนื่อยเลย',
-          en: 'Not just software on a screen—soldering headers and wiring up ESP32 boards. Seeing that red status LED stream live data never gets old.'
+          en: 'Not just software on a screen, but soldering headers and wiring up ESP32 boards. Seeing that red status LED stream live data never gets old.'
         },
         pos: { x: 11, y: 50, r: 5 }
       },
@@ -2648,7 +2655,7 @@
         title: { th: 'จัดไฟถ่ายทำที่ไบเทค บางนา', en: 'Live Coverage at BITEC' },
         note: {
           th: '4 วันเต็มที่งาน FD EXPO 2026 นอกจากคุมระบบลงทะเบียน LINE LIFF และวงล้อแล้ว ยังได้ช่วยทีมจัดไฟและถ่ายสัมภาษณ์หน้างานด้วย',
-          en: 'Four full days at FD EXPO 2026—keeping the LINE LIFF registration & prize wheel running smoothly while helping the crew film interviews.'
+          en: 'Four full days at FD EXPO 2026, keeping the LINE LIFF registration & prize wheel running smoothly while helping the crew film interviews.'
         },
         pos: { x: 42, y: 48, r: -3 }
       },
@@ -2661,7 +2668,7 @@
         title: { th: 'ทีมลุยบูธ Iconnex World', en: 'Iconnex World Booth Crew' },
         note: {
           th: 'เบื้องหลังความเรียบร้อยของบูธตลอด 4 วัน ได้ทั้งประสบการณ์ดูแลระบบจริงและมิตรภาพดีๆ จากทีมงานครับ',
-          en: 'Standing by at the booth across all four expo days—great teamwork, real users, and zero downtime.'
+          en: 'Standing by at the booth across all four expo days: great teamwork, real users, and zero downtime.'
         },
         pos: { x: 71, y: 49, r: 6 }
       }
@@ -2732,26 +2739,6 @@
       });
 
       requestAnimationFrame(tickLivingWorld);
-
-    // Piece-by-Piece Architectural Assembly Sequence
-    function runPageAssembly() {
-      const b = document.body;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        b.classList.add('asm-grid', 'asm-frame', 'asm-photo', 'asm-intro', 'asm-name', 'asm-bio', 'asm-actions');
-        return;
-      }
-      requestAnimationFrame(() => {
-        b.classList.add('asm-grid');                                  // 1. Grid lines draw down
-        setTimeout(() => b.classList.add('asm-frame'),   180);        // 2. Left/Right rails & Navbar slide in
-        setTimeout(() => b.classList.add('asm-photo'),   420);        // 3. Portrait card unfolds
-        setTimeout(() => b.classList.add('asm-intro'),   700);        // 4. Status badge & greeting pop in
-        setTimeout(() => b.classList.add('asm-name'),    920);        // 5. Name slides up from mask
-        setTimeout(() => b.classList.add('asm-bio'),    1180);        // 6. Bio fades in
-        setTimeout(() => b.classList.add('asm-actions'),1420);        // 7. Buttons stagger in + scroll cue
-      });
-    }
-    runPageAssembly();
-
     }
 
     /* =========================================================================
