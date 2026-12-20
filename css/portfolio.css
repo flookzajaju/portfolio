@@ -1,0 +1,39 @@
+:focus-visible { outline: 3px solid #cf4223; outline-offset: 4px; }
+body.dialog-open { overflow: hidden; }
+.case-title,.pager-title { overflow-wrap: anywhere; }
+.case-title:lang(th) { line-height: 1.35; }
+.architecture figcaption { font-size:1.1rem; font-weight:600; }
+.architecture { margin:0 0 24px; border-radius:20px; padding: clamp(20px,3vw,40px); background:#161616; color:#fff; }
+.architecture ol { list-style: none; display:flex; padding:0; margin:24px 0 0; align-items:center; gap:40px; }
+.architecture li { position:relative; flex:1; display:grid; gap:6px; }
+.architecture span { border:1px solid #777; text-align:center; padding:14px 6px; border-radius:12px; }
+.architecture li+li::before { content:'→'; position:absolute; left:-30px; top:50%; transform:translateY(-50%); color:#ff775b; font-size:20px; }
+button.gallery-frame { width:100%; }
+.close-photo { position:absolute; top:12px; right:18px; font-size:36px; color:white; z-index:1; }
+.timeline { list-style:none; padding:0; margin:22px 0; }
+.timeline li { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+.timeline time { flex:0 0 140px; color:#585858; font-size:.88rem; }
+.timeline a:hover { text-decoration:underline; }
+.skills { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:.92rem; margin-bottom:24px; }
+.skills dt { font-weight:bold; }
+.skills dd { margin:0; }
+@media (max-width:800px) {
+  .architecture ol { flex-direction:column; gap:32px; }
+  .architecture li { width:100%; }
+  .architecture li+li::before { content:'↓'; top:-16px; left:49%; }
+  .architecture li:last-child { grid-auto-flow:column; }
+  .case-title { font-size:clamp(2rem,8vw,3.6rem); }
+  .timeline li { flex-direction:column; gap:2px; }
+  .timeline time { flex:auto; }
+  .profile-facts { grid-template-columns:1fr; }
+  .ooh-cap { gap:8px; }
+  .ooh-cap button { padding:9px 12px; }
+  .footer-bottom { overflow-wrap:anywhere; }
+}
+:root { --subtle:#626262; --accent:#be3015; }
+.subpage-wrap { padding-inline:clamp(20px,3.5vw,44px); }
+.case-title:focus, #homeIndexMode:focus, #viewStamps h1:focus { outline:none; }
+.profile-sheet { overscroll-behavior:contain; }
+.profile-name { padding-right:12px; }
+
+.footer-bottom { color:#bfbfbf; }
