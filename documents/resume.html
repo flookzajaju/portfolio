@@ -2,30 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Peeraphat Lampoothong | Junior Web Developer</title>
+<title>Peeraphat Lampoothong | Junior Web Developer | WordPress &amp; PHP</title>
 <style>
 @page { size:A4; margin:0 }
 * { box-sizing:border-box }
-body { max-width:210mm; margin:auto; padding:14mm 16mm; font:10.5pt/1.45 Arial,sans-serif; color:#191919 }
+body { max-width:210mm; margin:auto; padding:0; font:10.8pt/1.42 Arial,sans-serif; color:#191919 }
 h1 { margin:0; font-size:29pt; line-height:1.15; letter-spacing:-1.1pt }
 .role { font-size:14pt; margin:5px 0 12px; font-weight:bold }
 a { color:inherit; text-underline-offset:3px }
 nav,header { display:flex; justify-content:space-between; align-items:baseline; gap:10px }
 nav { font-size:9.6pt }
-h2 { color:#a02814; font-size:10pt; letter-spacing:1.3pt; text-transform:uppercase; margin:21px 0 9px; border-top:1px solid #333; padding-top:9px }
+h2 { color:#a02814; font-size:10pt; letter-spacing:1.3pt; text-transform:uppercase; margin:16px 0 8px; border-top:1px solid #333; padding-top:9px }
 h3 { font-size:12pt; margin:0 }
 time { color:#484848; font-size:10pt }
 p { margin:7px 0 }
 ul { margin:6px 0 10px; padding-left:19px }
 li { margin-bottom:6px }
-dl { display:grid; grid-template-columns:123px 1fr; margin:0; gap:5px }
+dl { display:grid; grid-template-columns:144px 1fr; margin:0; gap:5px }
 dt { font-weight:bold }
 dd { margin:0 }
+h4 { font-size:10.8pt; margin:10px 0 5px }
+code { font:10pt Consolas,monospace }
+
+section { padding:14mm 16mm 11mm; min-height:296mm; display:flex; flex-direction:column }
+section+section { break-before:page }
+footer { margin-top:auto; padding-top:8px; border-top:1px solid #bbb; display:flex; justify-content:space-between; font-size:9pt; color:#555 }
+h4 { font-size:12pt; margin:14px 0 4px }
+h4 a:last-child { float:right; font-size:10pt; font-weight:normal }
+p { margin:4px 0 }
+ul { margin:6px 0 0 }
+li { margin-bottom:7px }
+section:first-child li { margin-bottom:10px; line-height:1.5 }
+section:first-child h4 { margin-top:20px }
+section+section li { margin-bottom:9px }
+section+section h2 { margin-top:21px }
+@media screen { section { box-shadow:0 0 5px #ccc; margin:12px 0 } }
 </style>
 </head>
-<body>
+<body><section><div>
 <h1>Peeraphat Lampoothong</h1>
-<div class="role">Junior Web Developer &nbsp; / &nbsp; Backend &amp; IoT</div>
+<div class="role">Junior Web Developer &nbsp; / &nbsp; WordPress, PHP &amp; Backend Development</div>
 <nav><a href="mailto:peeraphat.lampoothong@gmail.com">peeraphat.lampoothong@gmail.com</a>
 <a href="tel:+66984216621">+66 98 421 6621</a>
 <a href="https://github.com/flookzajaju">github.com/flookzajaju</a></nav>
@@ -33,30 +49,58 @@ dd { margin:0 }
 <p>Portfolio &nbsp; <a href="https://peerapat-portfolio-utcc.vercel.app/">peerapat-portfolio-utcc.vercel.app</a></p>
 <h2>Experience</h2>
 <header><h3>Web Developer Intern &nbsp; / &nbsp; Icn Co., Ltd.</h3><time>21 Sep – 6 Dec 2026</time></header>
+<h4><a href="https://iconnexthailand.com/">Iconnex Thailand</a> &middot; WordPress business news site &middot; Sole developer &nbsp; <a href="https://peerapat-portfolio-utcc.vercel.app/#iconnex-thailand">Project details</a></h4>
 <ul>
-<li>Developed the backend APIs and managed the PostgreSQL database on the team behind <a href="https://spaceconnex.io/">SPACE CONNEX</a>, a B2B platform. Used Drizzle ORM to track deals from lead intake to payment.</li>
-<li>Implemented role-based access, OAuth sign-in and version checks to prevent conflicting updates. All 503 PostgreSQL integration tests passed.</li>
+<li>Built a responsive WordPress theme in PHP with reusable news cards and pagination. Linked Thai and English articles with Polylang and published business news.</li>
+<li>Developed <strong>three custom WordPress plugins</strong> for content, theme helpers and SEO. Editors can bulk-edit Rank Math titles and meta descriptions for 11 news categories in Thai and English.</li>
+<li>Created Advanced Custom Fields (ACF) groups for news summaries and analysis. Added custom taxonomies so readers can search by company, person or industry. Used <code>pre_get_posts</code> to filter results by category, content type and date.</li>
+<li>Built a custom post type for business opportunities. Listing pages show how many days remain before each deadline and automatically mark applications as closed.</li>
+<li>Connected <strong>Google Search Console</strong> and managed indexing for 1,000+ URLs. Set up <strong>Google Analytics</strong> and monitored site traffic in real time.</li>
+<li>Added VideoObject structured data to Rank Math&rsquo;s JSON-LD for articles with YouTube videos. Applied <code>noindex</code> to topic and tag archives with fewer than five articles by default.</li>
+<li>Configured RCache and cached related article IDs for 10 minutes via the WordPress Transients API to reduce repeated queries. Loaded page-specific CSS only where needed. Used Duplicator to back up site files and the database.</li>
 </ul>
-<strong>Projects I developed independently during the internship</strong>
+<h4><a href="https://spaceconnex.io/">SPACE CONNEX</a> &middot; Backend &amp; database developer &middot; Team project <a href="https://peerapat-portfolio-utcc.vercel.app/#space-connex">Project details</a></h4>
 <ul>
-<li>Built <a href="https://iconnexthailand.com/">Iconnex Thailand</a> in WordPress and published business news. Customized the PHP theme to select top stories, search by company name and suggest related articles.</li>
-<li>Developed LINE registration, offline-readable vCard QR codes and a prize redemption workflow for FD EXPO 2026. Supported the booth on site for all four days at BITEC Bangkok.</li>
-<li>Built a mobile equipment checkout tool for the studio team to track loans, returns and damage reports.</li>
+<li>Designed REST APIs and the PostgreSQL 17 schema for a B2B platform. Wrote over 20 migrations with Drizzle ORM to track deals across nine stages, from lead intake to payment.</li>
+<li>Implemented role-based access for staff and OAuth 2.0 sign-in with PKCE for customers. Added version checks to prevent concurrent edits from overwriting each other.</li>
+<li>Built a CMS API with bilingual search and a two-person approval process for legal pages. Converted uploaded images to WebP and removed location metadata.</li>
+<li>Used idempotency keys to prevent duplicate updates when clients retried requests. Implemented rate limits backed by PostgreSQL.</li>
+<li>Set up continuous integration with GitHub Actions. All <strong>503 PostgreSQL integration tests</strong> and 135 script tests passed.</li>
 </ul>
-<h2>Selected academic project</h2>
-<header><h3>Smart Laundromat &nbsp; / &nbsp; Individual Web &amp; IoT Project</h3><time>May – Jun 2026</time></header>
+</div><footer><span>Peeraphat Lampoothong</span><span>1 / 2</span></footer></section>
+<section><div>
+<header><h3>Peeraphat Lampoothong</h3><a href="mailto:peeraphat.lampoothong@gmail.com">peeraphat.lampoothong@gmail.com</a></header>
+<h2>Additional internship projects &middot; Icn Co., Ltd.</h2>
+<h4>FD EXPO 2026 &middot; Sole developer <a href="https://peerapat-portfolio-utcc.vercel.app/#fd-expo">Project details</a></h4>
 <ul>
-<li>Mounted an ESP32 and MPU6050 on a washing machine to sample vibration at 20 Hz without modifying the machine’s internal wiring.</li>
-<li>Built a Spring Boot state machine to distinguish pauses from completed cycles. Stored cycle data in MongoDB, displayed live status on a dashboard and sent LINE alerts to waiting users.</li>
+<li>Built a LINE LIFF registration app with a Google Apps Script backend. Verified LINE ID tokens and checked each LINE account and phone number to prevent duplicate registrations.</li>
+<li>Generated vCard QR codes so booth staff could save visitor contact details on their phones without an internet connection.</li>
+<li>Limited the prize wheel to one spin per visitor, tracked daily prize stock and recorded redemptions. Supported the booth on site for all four days at BITEC Bangkok.</li>
 </ul>
-<a href="https://github.com/flookzajaju/smart-laundromat">Web application</a> &nbsp; / &nbsp; <a href="https://github.com/flookzajaju/smart-laundromat-iot">ESP32 firmware</a>
-<h2>Technologies used in projects</h2>
+<h4>Studio equipment checkout &middot; Sole developer <a href="https://peerapat-portfolio-utcc.vercel.app/#equipment">Project details</a></h4>
+<ul>
+<li>Built a mobile-first app in Google Apps Script that lets staff check loan numbers, borrowed items and return status in one place.</li>
+<li>Created an admin panel to manage accounts, review loans and track equipment damage reports.</li>
+</ul>
+<h2>University project</h2>
+<header><h3>Smart Laundromat &middot; Individual web &amp; IoT project</h3><time>May &ndash; Jun 2026</time></header>
+<ul>
+<li>Mounted an ESP32 and MPU6050 sensor on a washing machine to sample vibration at 20 Hz without changing the internal wiring. Compared idle and spin readings on the machine.</li>
+<li>Built a Spring Boot state machine to distinguish pauses from completed cycles. Stored cycle history in MongoDB and sent LINE alerts when a wash finished.</li>
+<li>Created a dashboard that refreshes machine availability every five seconds and an admin view with seven-day statistics and vibration charts.</li>
+</ul>
+<p><a href="https://youtu.be/4h29mNe-mtY">Video demo</a> &nbsp; / &nbsp; <a href="https://github.com/flookzajaju/smart-laundromat">Web application</a> &nbsp; / &nbsp; <a href="https://github.com/flookzajaju/smart-laundromat-iot">ESP32 firmware</a>
+</p><h2>Technical skills</h2>
 <dl>
-<dt>Web &amp; APIs</dt><dd>Java, Spring Boot, TypeScript, Next.js, JavaScript, HTML, CSS, WordPress</dd>
-<dt>Data &amp; testing</dt><dd>PostgreSQL, MongoDB, Drizzle ORM, integration testing</dd>
-<dt>Tools &amp; devices</dt><dd>Docker, GitHub Actions, Google Apps Script, LINE LIFF, ESP32, MPU6050</dd>
+<dt>WordPress</dt><dd>PHP, custom themes and plugins, WP_Query, ACF, custom post types, Polylang</dd>
+<dt>SEO &amp; analytics</dt><dd>Google Search Console, Google Analytics, Rank Math SEO, Schema.org</dd>
+<dt>Web</dt><dd>HTML, CSS, JavaScript, responsive design, TypeScript, Next.js</dd>
+<dt>Backend &amp; data</dt><dd>Java, Spring Boot, SQL, PostgreSQL, MongoDB, Drizzle ORM</dd>
+<dt>Tools &amp; testing</dt><dd>Docker, GitHub Actions, integration testing, RCache, Duplicator</dd>
+<dt>IoT &amp; messaging</dt><dd>ESP32, MPU6050, LINE LIFF, LINE Messaging API, Google Apps Script</dd>
 </dl>
 <h2>Education</h2>
 <header><h3>Computer Science</h3><time>Dec 2026</time></header>
 <p>University of the Thai Chamber of Commerce (UTCC), Bangkok</p>
+</div><footer><span>Peeraphat Lampoothong</span><span>2 / 2</span></footer></section>
 </body></html>
