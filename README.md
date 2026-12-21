@@ -1,24 +1,26 @@
-# Peeraphat Lampoothong — Junior Web Developer
+# Peeraphat Lampoothong · Junior Web Developer
 
-[Live portfolio](https://peerapat-portfolio-utcc.vercel.app/)
+[Open my portfolio](https://peerapat-portfolio-utcc.vercel.app/) · [ดูผลงาน](https://peerapat-portfolio-utcc.vercel.app/#work)
 
-Bilingual portfolio for a Computer Science graduate in Bangkok. The site presents five projects, from PostgreSQL-backed APIs to sensor firmware and on-site event software.
+I built this Thai and English portfolio with HTML, CSS and JavaScript. Switch languages on any project page, open a screenshot to see the full image or copy the project link to share it.
 
-## Preview
+[![Portfolio homepage](previews/desktop.jpg)](https://peerapat-portfolio-utcc.vercel.app/)
 
-Open `index.html` in a browser. The site uses HTML, CSS and plain JavaScript. No package installation is required. Clipboard access depends on the browser and origin. A manual copy prompt appears if access fails.
+## Projects
 
-## Project links
+I built four of these projects independently. For SPACE CONNEX, I worked on the backend and database as part of a team.
 
-| Fragment | Project | Public work |
+| Project | What I built | Links |
 | --- | --- | --- |
-| `#space-connex` | SPACE CONNEX | [Website](https://spaceconnex.io/) |
-| `#smart-laundromat` | Smart Laundromat | [Web](https://github.com/flookzajaju/smart-laundromat) · [Firmware](https://github.com/flookzajaju/smart-laundromat-iot) |
-| `#iconnex-thailand` | Iconnex Thailand | [Website](https://iconnexthailand.com/) |
-| `#fd-expo` | FD EXPO 2026 | Event screenshots and booth photography |
-| `#equipment` | Equipment borrowing | Internal tool walkthrough |
+| [SPACE CONNEX](https://peerapat-portfolio-utcc.vercel.app/#space-connex) | Backend APIs and PostgreSQL data models | [Website](https://spaceconnex.io/) |
+| [Smart Laundromat](https://peerapat-portfolio-utcc.vercel.app/#smart-laundromat) | Washer monitoring, a dashboard and LINE alerts | [Demo](https://youtu.be/4h29mNe-mtY) · [API](https://github.com/flookzajaju/smart-laundromat) · [Firmware](https://github.com/flookzajaju/smart-laundromat-iot) |
+| [Iconnex Thailand](https://peerapat-portfolio-utcc.vercel.app/#iconnex-thailand) | WordPress news theme, article summaries and search filters | [Website](https://iconnexthailand.com/) |
+| [FD EXPO 2026](https://peerapat-portfolio-utcc.vercel.app/#fd-expo) | LINE registration and a prize wheel | [Event photos](https://peerapat-portfolio-utcc.vercel.app/#polaroids) |
+| [Equipment checkout](https://peerapat-portfolio-utcc.vercel.app/#equipment) | Internal booking and checkout workflow | [Screenshots](https://peerapat-portfolio-utcc.vercel.app/#equipment) |
 
-Use `#work` for the project list and `#polaroids` for the photo desk. Hash links share the home page's Open Graph preview.
+## Run locally
+
+Open `index.html` in a browser. No package installation is required. If the clipboard is unavailable, the site shows a manual copy prompt.
 
 ## Editing
 
@@ -32,5 +34,3 @@ Use `#work` for the project list and `#polaroids` for the photo desk. Hash links
 ## Deployment
 
 Vercel runs `node build.mjs` and serves `dist/`. Set `SITE_URL` to the public origin for a custom domain. The default is `https://peerapat-portfolio-utcc.vercel.app/`. The build generates the canonical URL, absolute preview image URL and a sitemap for the single HTML page.
-
-Before sharing, open the production URL in a signed-out browser and confirm the resume download, both languages and project links work. Review the project images for company or attendee information before publishing updates.
